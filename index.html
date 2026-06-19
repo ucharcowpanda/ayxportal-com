@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爱游戏 · 简明指南与访问提醒</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #fce9d8 0%, #fde5c8 40%, #fad6b3 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1.5rem 3rem;
+      color: #2b2b2b;
+      line-height: 1.6;
+    }
+
+    .page-wrapper {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    /* Hero 区 */
+    .hero {
+      background: rgba(255, 245, 235, 0.75);
+      backdrop-filter: blur(4px);
+      border-radius: 48px 48px 40px 40px;
+      padding: 3rem 2.5rem 2.8rem;
+      margin-bottom: 2.8rem;
+      box-shadow: 0 12px 32px rgba(190, 120, 70, 0.15);
+      text-align: center;
+      border: 1px solid rgba(255, 220, 190, 0.6);
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 530;
+      letter-spacing: 1px;
+      color: #602f1a;
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 680px;
+      margin: 0 auto 0.4rem;
+      color: #4f3626;
+    }
+
+    .hero .tagline {
+      display: inline-block;
+      background: #e9d0b8;
+      padding: 0.25rem 1.6rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      color: #3d2b1d;
+      margin-top: 1.5rem;
+      box-shadow: inset 0 1px 4px rgba(255, 215, 175, 0.5);
+      letter-spacing: 0.3px;
+    }
+
+    /* 卡片通用 */
+    .card {
+      background: #fffffffa;
+      backdrop-filter: blur(2px);
+      border-radius: 32px;
+      padding: 2.2rem 2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 8px 24px rgba(170, 100, 50, 0.08);
+      border: 1px solid #ffefe2;
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 12px 30px rgba(175, 105, 50, 0.12);
+    }
+
+    .card h2 {
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: #532f1b;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card h2::before {
+      content: "✦";
+      font-size: 1.3rem;
+      color: #be7a4a;
+    }
+
+    .card p, .card li {
+      color: #2d241c;
+      font-size: 1.02rem;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0.6rem;
+    }
+
+    .card li {
+      padding: 0.5rem 0 0.5rem 1.8rem;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23be7a4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>') left center no-repeat;
+      background-size: 1.1rem;
+    }
+
+    /* 优势区 三列 */
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.6rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .advantage-item {
+      background: #fff9f2;
+      border-radius: 28px;
+      padding: 1.6rem 1.2rem 1.8rem;
+      border: 1px solid #fadfc8;
+      box-shadow: 0 4px 12px rgba(180, 100, 50, 0.04);
+      text-align: center;
+    }
+
+    .advantage-item .icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.6rem;
+      color: #9f613e;
+    }
+
+    .advantage-item h3 {
+      font-weight: 530;
+      font-size: 1.2rem;
+      color: #4f2e1a;
+      margin-bottom: 0.3rem;
+    }
+
+    .advantage-item p {
+      font-size: 0.94rem;
+      color: #443527;
+    }
+
+    /* 说明区 + 提示区混合 */
+    .info-highlight {
+      background: #fcf4eb;
+      border-radius: 30px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.2rem;
+      border-left: 6px solid #d99464;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+
+    .info-highlight .info-text {
+      flex: 3 1 220px;
+    }
+
+    .info-highlight .info-text p {
+      margin-bottom: 0.6rem;
+    }
+
+    .info-highlight .reminder-box {
+      flex: 1 1 160px;
+      background: #ffffffdd;
+      padding: 1rem 1.2rem;
+      border-radius: 40px;
+      text-align: center;
+      border: 1px solid #eccbb4;
+      box-shadow: 0 4px 8px rgba(170, 100, 50, 0.06);
+    }
+
+    .reminder-box .small-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #876644;
+    }
+
+    .reminder-box .big-num {
+      font-size: 2rem;
+      font-weight: 400;
+      color: #5d3220;
+      line-height: 1.2;
+    }
+
+    /* FAQ 摘要 */
+    .faq-summary {
+      background: #fffbf7;
+      border-radius: 32px;
+      padding: 1.8rem 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .faq-summary h2 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #4d2c1a;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px dashed #e2c9b6;
+      padding-bottom: 0.6rem;
+    }
+
+    .faq-item {
+      margin-bottom: 1rem;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-weight: 540;
+      color: #5f3823;
+      margin-bottom: 0.1rem;
+    }
+
+    .faq-item p {
+      color: #3d2b1f;
+      font-size: 0.98rem;
+    }
+
+    /* 底部链接 */
+    .footer-links {
+      margin-top: 1rem;
+      text-align: center;
+      padding: 1.8rem 0 0.4rem;
+      border-top: 1px solid #e5cfbb;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem 2.2rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #5f3823;
+      font-size: 1rem;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      background: #fff6eb;
+      border: 1px solid #eccbb0;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .footer-links a:hover {
+      background: #fff0e0;
+      border-color: #c99772;
+      box-shadow: 0 2px 8px rgba(150, 85, 35, 0.1);
+    }
+
+    .footer-note {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #5b4433;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 600px) {
+      body {
+        padding: 1.2rem 1rem 2rem;
+      }
+      .hero {
+        padding: 2.2rem 1.5rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .card, .faq-summary {
+        padding: 1.6rem 1.2rem;
+      }
+      .advantages-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .info-highlight {
+        flex-direction: column;
+      }
+      .footer-links {
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Hero 区 -->
+  <div class="hero">
+    <h1>爱游戏 · 简明访问指南</h1>
+    <p>从开始到顺畅体验，一份温和的指引。无论你是初次接触还是老朋友，这里都为你整理了实用提醒与常见关注点。</p>
+    <span class="tagline">✦ 保持简单 · 安心浏览 ✦</span>
+  </div>
+
+  <!-- 优势区 三块 -->
+  <div class="advantages-grid">
+    <div class="advantage-item">
+      <span class="icon">🧭</span>
+      <h3>清晰路径</h3>
+      <p>直接进入核心页面，省去繁琐跳转。结构明了，减少寻找成本。</p>
+    </div>
+    <div class="advantage-item">
+      <span class="icon">🛡️</span>
+      <h3>关注提示</h3>
+      <p>留意浏览器地址栏与页面标识，确保访问的正是你想去的地方。</p>
+    </div>
+    <div class="advantage-item">
+      <span class="icon">🌐</span>
+      <h3>稳定连接</h3>
+      <p>建议在网络平稳的环境下浏览，以获得流畅的页面响应体验。</p>
+    </div>
+  </div>
+
+  <!-- 说明区 + 访问提醒 (混合卡片) -->
+  <div class="card">
+    <h2>从开始到习惯</h2>
+    <p>很多人第一次接触 <a href="https://ayxportal.com" style="color:#7a4d31; font-weight:500; text-decoration:underline; text-underline-offset:3px;">爱游戏</a> 时，会先花几分钟熟悉页面布局。事实上，你不需要任何特殊的设置——只需在浏览器中打开链接，所有内容就会自然呈现。页面本身设计得比较直观，主要功能区域都配有简单的文字引导，你很容易找到自己感兴趣的入口。</p>
+    <p style="margin-top: 0.8rem;">如果你习惯使用书签，建议将常用页面保存到收藏夹，这样下次就能更快到达。此外，保持浏览器为最新版本也能让页面显示更完整，部分视觉效果与交互会更顺畅。</p>
+  </div>
+
+  <!-- 信息 + 提示 混合区块 -->
+  <div class="info-highlight">
+    <div class="info-text">
+      <p><strong>一点小建议：</strong>在访问任何站点时，都值得多留意地址栏的网址拼写是否正确。对于 <a href="https://ayxportal.com" style="color:#7a4d31; font-weight:500; text-decoration:underline; text-underline-offset:2px;">爱游戏</a> 来说，直接输入或从可信来源点击是最省心的方式。</p>
+      <p style="margin-top: 0.4rem;">不需要频繁刷新或反复切换页面，大多数内容都可以在一个标签页内完成浏览。</p>
+    </div>
+    <div class="reminder-box">
+      <span class="small-label">小提醒</span>
+      <div class="big-num">✔︎</div>
+      <span style="font-size:0.8rem; color:#5f3c28;">核对网址再进入</span>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要 -->
+  <div class="faq-summary">
+    <h2>常见想法 · 简答</h2>
+    <div class="faq-item">
+      <strong>页面加载偏慢怎么办？</strong>
+      <p>可以先检查自己的网络连接，或者暂时关闭其他占用带宽的页面。如果问题持续，不妨过段时间再试，有时候服务器端也在优化。</p>
+    </div>
+    <div class="faq-item">
+      <strong>是否需要注册或登录？</strong>
+      <p>大部分内容无需注册即可浏览。部分互动或个性化功能可能会提示你创建账户，但这不是必须的步骤，完全取决于你的需求。</p>
+    </div>
+    <div class="faq-item">
+      <strong>移动端和电脑端体验一样吗？</strong>
+      <p>页面会自适应屏幕尺寸，手机和平板都能获得不错的浏览效果。如果你习惯用大屏幕，电脑依然是不错的选择。</p>
+    </div>
+    <p style="margin-top: 1rem; font-size:0.93rem; color:#4b3629;">—— 更多细节可以在浏览过程中慢慢发现，不必急于一次看完。</p>
+  </div>
+
+  <!-- 底部链接 -->
+  <div class="footer-links">
+    <a href="https://ayxportal.com">爱游戏</a>
+    <a href="https://ayxportal.com">爱游戏</a>
+    <a href="https://ayxportal.com">爱游戏</a>
+    <a href="https://ayxportal.com">爱游戏</a>
+  </div>
+  <div class="footer-note">
+    · 简明指南 · 自在浏览 ·
+  </div>
+
+</div>
+</body>
+</html>
